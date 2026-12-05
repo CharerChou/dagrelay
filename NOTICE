@@ -1,0 +1,23 @@
+Ceres / Kairos
+==============
+
+本仓库包含第三方代码与引用，署名如下。
+
+1) vendor/preble_src/
+   Preble: Efficient Distributed Prompt Scheduling for LLM Serving
+   作者: Vikranth Srivatsa, Zijian He, Reyna Abhyankar, Dongming Li, Yiying Zhang
+         (University of California, San Diego)
+   来源: https://github.com/WukLab/preble
+   许可: Apache License 2.0 —— 全文见 vendor/preble_src/LICENSE
+   备注: 上游 Preble 自身 fork 自 SGLang (https://github.com/sgl-project/sglang)，
+         同为 Apache-2.0。本仓库对 vendor/ 不做修改（冻结），仅作依赖调用。
+
+2) 论文引用
+   V. Srivatsa et al., "Preble: Efficient Distributed Prompt Scheduling for LLM Serving",
+   ICLR 2025. arXiv:2407.00023
+
+3) 本项目自有代码（vendor/ 以外的部分）
+   许可证：待确认（PENDING）—— 见根目录 LICENSE。
+   在项目负责人确认之前，请勿再分发。
+
+如发现署名遗漏，请开 issue 指出。

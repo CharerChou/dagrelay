@@ -1,0 +1,17 @@
+# ---- 服务层（全部实验都需要）----
+fastapi==0.136.3
+uvicorn==0.54.0
+pydantic==2.14.3
+httpx==0.28.1
+numpy==2.3.5
+
+# ---- 引擎层（只有在需要自己起 vLLM 引擎时才要）----
+# 版本必须与验证环境一致，否则 triton 编译会失败
+vllm==0.34.0
+torch==2.14.0
+triton==3.8.0
+transformers==5.22.2
+tokenizers==0.23.3
+
+# ---- 可选：Kafka 传输模式（CERES_TRANSPORT=kafka 时才需要）----
+# kafka-python==3.0.13

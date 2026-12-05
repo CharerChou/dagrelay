@@ -1,0 +1,20 @@
+{
+  "run": "FinP21_mt_custom_r1_2132",
+  "our_engine_rates": [
+    0.2548,
+    0.19,
+    0.2545,
+    0.1711
+  ],
+  "our_mean_max_rate": 0.3631,
+  "engine_rates": {
+    "8210": 0.8979,
+    "8211": 0.9161,
+    "8212": 0.7322,
+    "8213": 0.9001
+  },
+  "engine_rate_all": 0.8294,
+  "n_requests": 400,
+  "highest_ratio": 0.01,
+  "argmax_agreement": 0.665
+}

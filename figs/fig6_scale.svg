@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="420" viewBox="0 0 680 420">
+<rect width="100%" height="100%" fill="white"/>
+<text x="340.0" y="22.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-family="DejaVu Sans, Arial">Fig.6  L1 benefit grows as capacity shrinks (13B unavailable → N sweep)</text>
+<line x1="90.0" y1="310.0" x2="590.0" y2="310.0" stroke="#333" stroke-width="1"/>
+<line x1="90.0" y1="90.0" x2="90.0" y2="310.0" stroke="#333" stroke-width="1"/>
+<rect x="115.0" y="232.3" width="92.0" height="77.7" fill="#9D9D9D" stroke="none" rx="0" />
+<text x="161.0" y="228.3" font-size="8" text-anchor="middle" fill="#222" font-weight="normal" font-family="DejaVu Sans, Arial">2.048</text>
+<rect x="215.0" y="259.0" width="92.0" height="51.0" fill="#54A24B" stroke="none" rx="0" />
+<text x="261.0" y="255.0" font-size="8" text-anchor="middle" fill="#222" font-weight="normal" font-family="DejaVu Sans, Arial">1.345</text>
+<text x="215.0" y="324.0" font-size="10" text-anchor="middle" fill="#222" font-weight="normal" font-family="DejaVu Sans, Arial">N=4</text>
+<rect x="365.0" y="134.0" width="92.0" height="176.0" fill="#9D9D9D" stroke="none" rx="0" />
+<text x="411.0" y="130.0" font-size="8" text-anchor="middle" fill="#222" font-weight="normal" font-family="DejaVu Sans, Arial">4.639</text>
+<rect x="465.0" y="211.3" width="92.0" height="98.7" fill="#54A24B" stroke="none" rx="0" />
+<text x="511.0" y="207.3" font-size="8" text-anchor="middle" fill="#222" font-weight="normal" font-family="DejaVu Sans, Arial">2.602</text>
+<text x="465.0" y="324.0" font-size="10" text-anchor="middle" fill="#222" font-weight="normal" font-family="DejaVu Sans, Arial">N=2</text>
+<rect x="90.0" y="64.0" width="10.0" height="10.0" fill="#9D9D9D" stroke="none" rx="0" />
+<text x="104.0" y="73.0" font-size="10" text-anchor="start" fill="#222" font-weight="normal" font-family="DejaVu Sans, Arial">L1 off (s)</text>
+<rect x="200.0" y="64.0" width="10.0" height="10.0" fill="#54A24B" stroke="none" rx="0" />
+<text x="214.0" y="73.0" font-size="10" text-anchor="start" fill="#222" font-weight="normal" font-family="DejaVu Sans, Arial">L1 on (s)</text>
+<text x="84.0" y="200.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-family="DejaVu Sans, Arial" transform="rotate(-90 84.0 200.0)">seconds</text>
+<text x="215.0" y="348.0" font-size="11" text-anchor="middle" fill="#54A24B" font-weight="normal" font-family="DejaVu Sans, Arial">L1 gain: -34.3%</text>
+<text x="465.0" y="348.0" font-size="11" text-anchor="middle" fill="#54A24B" font-weight="normal" font-family="DejaVu Sans, Arial">L1 gain: -43.9%</text>
+<text x="90.0" y="380.0" font-size="9" text-anchor="start" fill="#666" font-weight="normal" font-family="DejaVu Sans, Arial">13B model unavailable locally (no weights, no network, 20GB free/GPU) — N sweep used instead</text>
+</svg>

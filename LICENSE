@@ -1,0 +1,7 @@
+本项目自有代码的许可证：**待确认（PENDING）**
+
+原因：项目负责人尚未确认本项目采用何种许可证。
+在确认之前，请勿将 vendor/ 以外的代码用于再分发。
+
+第三方代码（vendor/preble_src/）为 Apache License 2.0，
+其许可证全文见 vendor/preble_src/LICENSE；署名见 NOTICE。

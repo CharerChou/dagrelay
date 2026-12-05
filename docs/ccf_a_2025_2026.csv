@@ -1,0 +1,28 @@
+﻿系统,venue,年份,主题,一句话方法,可借鉴点,DOI/URL
+AdaGen,EuroSys,2026,集群调度,把'compute layout'（每个实例内 token 跨迭代的排布）作为一等优化对象，而不只是负载均衡,**指标是 SLO attainment**；且指出'只做负载均衡不够'——与我们'只做 least 不够'同构,https://doi.org/10.1145/3767295.3769345
+TokenFlow,EuroSys,2026,抢占式流式调度,请求突发时用预抢占（DJ-SRP 类）调度，平衡流式输出的响应性与吞吐,**突发场景**：我们的 trace 是稳态 4tps，缺突发；可加 burst trace,https://doi.org/10.1145/3767295.3769328
+PARD,EuroSys,2026,主动丢弃换 goodput,反直觉：**主动**丢一部分请求反而提升 goodput；'反应式丢弃'无法维持高 goodput,**与我们的 L1 闸门形成绝佳对照**：他们丢'超额'请求，我们丢'已算过'的请求——论文里可以正面对比,https://doi.org/10.1145/3767295.3803581
+SkyWalker,EuroSys,2026,跨区负载均衡,多区域部署，利用各区域**日周期**互补，按全局需求而非区域峰值预留实例,**负载的时间结构**：我们的 co-located 混流也是'两种负载互补'，可借用其叙事,https://doi.org/10.1145/3767295.3769353
+AdaServe,EuroSys,2026,多 SLO + 投机解码,按 SLO 定制投机解码参数，服务多 SLO 混合负载,**多 SLO**：我们只有单一延迟目标，可引入 SLO 分档,https://doi.org/10.1145/3767295.3769315
+Adaptive KV Caching,EuroSys,2026,KV 缓存细粒度卸载,KV 卸载到 host 后按需快速恢复，比现有粗粒度方案更充分利用 GPU+host,**KV 的存储层级**：我们只做'留在 GPU 上'的复用，未考虑卸载后的复用,https://doi.org/10.1145/3767295.3803570
+MFS,EuroSys,2026,模型族服务,同一家族的多个模型（不同尺寸/微调）共享服务，按请求路由到合适成员,**模型族**：我们的'4 引擎同模型'是特例，模型族是更一般的场景,https://doi.org/10.1145/3767295.3769355
+FlexPipe,EuroSys,2026,无服务器动态流水,碎片化无服务器集群中，运行中重构流水线以适应动态负载,**运行时重构**：我们的兜底是'每个请求决策时'，他们是'运行中改拓扑',https://doi.org/10.1145/3767295.3769316
+KUNSERVE,EuroSys,2026,内存过载处理,参数中心的内存管理，过载时按层丢弃参数而非 KV,已在我们的 A 组（全文核实）,https://doi.org/10.1145/3767295.3769348
+AIMS,EuroSys,2026,agent 云边部署,LLM-based agent 在混合云边环境的成本高效部署,**agent 的部署**（而非推理调度）；与我们的多步工作流互补,https://doi.org/10.1145/3767295.3803622
+PiLLM,EuroSys,2026,负载预测驱动,用工作负载预测来决定资源配置,**预测**：我们的 hit_rates 本质也是预测，但做得糟；可借鉴其预测评估方法,https://doi.org/10.1145/3767295.3769393
+Module Multiplexing,EuroSys,2026,多模态模块复用,多模态服务通过模块级复用提高效率,**模块级复用**：比我们的'整段前缀复用'更细,https://doi.org/10.1145/3767295.3769389
+Data Passing for Serverless Workflows,EuroSys,2026,工作流数据传递,GPU 中心的服务化推理工作流中高效传递中间数据,**中间数据传递**：我们的 DAG 步骤间也传上下文，这是被忽略的开销,https://doi.org/10.1145/3767295.3769336
+TailorLLM,EuroSys,2026,大小模型协同,端云协同：小模型先试，必要时升级到大模型（LoRA）,**分级服务**：与我们的 L1 闸门'先查缓存再算'结构相似,https://doi.org/10.1145/3767295.3769346
+MoE Expert Offloading,EuroSys,2026,MoE 专家卸载,细粒度专家卸载，权衡延迟与显存,MoE 场景，与我们的稠密模型不同层,https://doi.org/10.1145/3767295.3769319
+NanoFlow,OSDI,2025,吞吐最优服务,面向'最优吞吐'的 LLM 服务，跨请求/跨设备做细粒度调度,**'吞吐最优'有理论下界可证**：比只报经验数字更有说服力,https://www.usenix.org/conference/osdi25/presentation/zhu-kan
+Pie,SOSP,2025,可编程服务系统,把生成循环拆成细粒度 service handler，由用户程序控制生成过程,**agent 工作流的服务化**：与我们最接近的 CCF-A 邻居,https://doi.org/10.1145/3731569.3764814
+FlashGen,ASPLOS,2025,多轮对话资源管理,多级 KV 缓存（GPU/CPU/SSD）+ 低成本缓存换入换出,**多级缓存的分层开销**要单列,https://doi.org/10.1145/3676641.3716245
+Aqua,ASPLOS,2025,网络加速内存卸载,scale-up GPU 域内用网络加速内存卸载,网络参与内存层级；我们单机不涉及,https://doi.org/10.1145/3676641.3716243
+DeePSeer,ATC,2025,无服务器大规模服务,面向大规模的无服务器 LLM 服务,**无服务器**：冷启动/资源池是另一条线,https://www.usenix.org/conference/atc25/presentation/hu-junhao
+Weaver,ATC,2025,多 LLM 服务,多 LLM 混合服务（异构模型共存）,多模型共置的另一实现,https://www.usenix.org/conference/atc25/presentation/gao-shiwei
+WindServe,ISCA,2025,PD 分离流式调度,阶段分离 + 流式动态调度,PD 分离路线的 2025 版本；我们不做 PD 分离，但可引用其 TTFT/TPOT 口径,https://doi.org/10.1145/3695053.3730999
+Mooncake,FAST,2025,KVCache 中心架构,分离式 KVCache 池 + 全局调度，最大化 SLO 下吞吐,**effective request capacity** 指标；四配置对照（vLLM / +prefix / +chunked）,https://www.usenix.org/conference/fast25/presentation/qin
+CacheBlend,EuroSys,2025,非前缀 KV 复用,RAG 场景下融合多段预计算 KV，只重算少量 token，质量无损,**TTFT×吞吐双报 + 质量无损声明**；是我们 L2 的强对手,https://doi.org/10.1145/3689031.3696098
+Autellix,arXiv 2025（venue 待核实）,2025,agent 程序调度,把'程序'当一等公民，跨调用做调度，消除程序级队头阻塞,**以程序为单位的端到端延迟**——与我们多步工作流同构,https://arxiv.org/abs/2502.13965
+Nexus,arXiv 2025（venue 待核实）,2025,GPU 内 P/D 主动分离,主动预测并分离 prefill/decode，而非反应式调整,**主动 vs 反应式**的对照：可论证我们兜底是主动的,https://arxiv.org/abs/2507.06608
+HydraServe,arXiv 2025（venue 待核实）,2025,无服务器冷启动,主动分发模型 + 重叠冷启动各阶段，降低冷启动延迟,冷启动优化，与我们的复用不同层,https://arxiv.org/abs/2502.15524

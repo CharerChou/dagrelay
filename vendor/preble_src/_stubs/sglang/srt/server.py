@@ -1,0 +1,2 @@
+class ServerArgs(dict):
+    pass
