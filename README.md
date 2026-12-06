@@ -350,6 +350,10 @@ vLLM 子进程死了、shim 还活着时，`/health` 仍返回 200，`/generate`
 
 ---
 
+> **先读这个**：`docs/DECISIONS.md` 记录了三个已定型的决策
+> （规划模式默认 `basic`、LAS 只对**并行冗余兄弟**触发、`PREBLE_FORCE_SOFT` 保持 0），
+> 每条都带依据与验证方式。若你看到的外部总结与此冲突，**以代码 + DECISIONS.md 为准**。
+
 ## 12. 禁改区与协议
 
 - **`vendor/` 冻结**：不改、不重排、不动许可证与署名（Apache-2.0，见 `NOTICE`）。发现 bug 就绕过，并在 `docs/` 记录。
