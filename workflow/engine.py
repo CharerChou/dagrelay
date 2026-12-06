@@ -36,6 +36,10 @@ def _model_fp():
 
 _MODEL_FP = _model_fp()
 
+# LAS_TRIG：触发条件埋点（只读计数，用于定位"为什么 LAS 不退出"）
+_LAS_TRIG = {"see2": 0, "all_solve": 0, "same_dep": 0, "dup_ev": 0,
+             "branch": 0, "gate_pass": 0}
+
 # ---- P0-4：开销计时（毫秒）----
 _LTS_EVICT = [0]   # 修复：原 self.stats 在闭包里不存在
 _COST = {"key": [], "get": []}
@@ -572,7 +576,19 @@ def main():
                     _dup_ev = len(set(_rks)) == 1
                 elif not any(_rks):
                     _dup_ev = any("again" in _t for _t in _sufs[1:])
+                _LAS_TRIG["see2"] += 1
+                if _all_solve:
+                    _LAS_TRIG["all_solve"] += 1
+                if _same_dep:
+                    _LAS_TRIG["same_dep"] += 1
+                if _dup_ev:
+                    _LAS_TRIG["dup_ev"] += 1
+                if (not _dup_ev and os.environ.get("CERES_LAS_TRIG_DEBUG", "0") == "1"
+                        and _LAS_TRIG["see2"] <= 6):
+                    print("[las_trig_dbg] ready=%s rks=%s sufs=%s"
+                          % (list(ready), _rks, [t[-24:] for t in _sufs]), flush=True)
                 if _all_solve and _same_dep and _dup_ev:
+                    _LAS_TRIG["branch"] += 1
                     _pt0 = time.time()
                     _sid0 = ready[0]
                     _, _txt0 = do(_sid0)
@@ -585,6 +601,7 @@ def main():
                     _rem_pair = len(steps) - len(done)
                     if _rem_pair > 0 and _las_gate(_txt0, steps[_sid0].get("kind"), base_q, a.balancer):
                         _las_final = _txt0
+                        _LAS_TRIG["gate_pass"] += 1
                         with lock:
                             _LAS_STAT["exit"] += 1
                             _LAS_STAT["skip"] += _rem_pair
@@ -948,6 +965,8 @@ def main():
     print(f"[las_exit] mode={_las_enabled() or 'off'} exit={_LAS_STAT['exit']}/"
           f"{_LAS_STAT['n']} skip_steps={_LAS_STAT['skip']} "
           f"theta={os.environ.get('CERES_LAS_THETA', '0.0')}", flush=True)
+    print("[las_trig] " + " ".join("%s=%d" % (k, v) for k, v in _LAS_TRIG.items()),
+          flush=True)
     print(json.dumps({"mode": a.mode, "n": n, "acc": round(acc, 1),
                       "mean": round(sum(durs) / max(1, n), 2),
                       "p90": round(durs[int(0.9 * (n - 1))], 2) if durs else 0,
