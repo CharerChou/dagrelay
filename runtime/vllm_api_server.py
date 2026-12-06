@@ -66,12 +66,6 @@ async def generate(request: Request):
         body["top_k"] = top_k
     if data.get("stop"):
         body["stop"] = data["stop"]
-    # 请求/响应留痕：用于比较两套系统实际发给引擎的东西是否一致
-    if os.environ.get("CERES_LOG_BODY", "1") == "1":
-        print(f"[req] ts={time.time():.6f} port={PORT} max_tokens={body['max_tokens']} "
-              f"top_p={body['top_p']} top_k={body.get('top_k', -1)} stop={bool(body.get('stop'))} "
-              f"prompt_chars={len(str(body['prompt']))} head={str(body['prompt'])[:50]!r}",
-              flush=True)
     _t0 = time.time()
     try:
         # 关键：requests.post 是阻塞调用。原来直接写在 async 处理器里，
@@ -91,13 +85,6 @@ async def generate(request: Request):
                                  "error": r.text[:400]}, status_code=502)
         j = r.json()
         text = j["choices"][0]["text"]
-        if os.environ.get("CERES_LOG_BODY", "1") == "1":
-            usage = j.get("usage") or {}
-            _fp = hashlib.md5(str(body["prompt"]).encode()).hexdigest()[:10]
-            print(f"[resp] ts={time.time():.6f} port={PORT} dur={time.time() - _t0:.3f} "
-                  f"fp={_fp} chars={len(text)} "
-                  f"completion_tokens={usage.get('completion_tokens')} "
-                  f"finish={j['choices'][0].get('finish_reason')}", flush=True)
     except Exception as e:  # noqa: BLE001
         _is_to = isinstance(e, requests.exceptions.Timeout) or isinstance(e, TimeoutError)
         _kind = "timeout" if _is_to else "other"

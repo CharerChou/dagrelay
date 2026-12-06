@@ -122,16 +122,9 @@ def _las_probe(balancer_url, question, answer):
 
 def _las_gate(answer, kind="?", question=None, balancer=None):
     a = (answer or "").strip()
-    _dbg = os.environ.get("CERES_LAS_DEBUG", "0") == "1"
-    if _dbg and _LAS_STAT.get("dbg", 0) < 6:
-        _LAS_STAT["dbg"] = _LAS_STAT.get("dbg", 0) + 1
-        print(f"[las_gate] kind={kind} len={len(a)} head={a[:40]!r}", flush=True)
     if not a:
         return False
     num = extract_answer(a)
-    if _dbg and _LAS_STAT.get("dbg2", 0) < 6:
-        _LAS_STAT["dbg2"] = _LAS_STAT.get("dbg2", 0) + 1
-        print(f"[las_gate]   extract={num!r}", flush=True)
     if os.environ.get("CERES_LAS_ALLOW_TEXT", "0") == "1":
         # LAS_TEXT：允许非数值答案退出；但要求够长且不是截断态
         _tail = a.rstrip()
@@ -154,9 +147,6 @@ def _las_gate(answer, kind="?", question=None, balancer=None):
     except (TypeError, ValueError):
         _pw = 0.15
     _r = (base - _pw * _las_pressure() + _pfx_term) <= 0.0
-    if _dbg and _LAS_STAT.get("dbg3", 0) < 6:
-        _LAS_STAT["dbg3"] = _LAS_STAT.get("dbg3", 0) + 1
-        print(f"[las_gate]   theta={base} press={_las_pressure():.3f} -> {_r}", flush=True)
     return _r
 
 __all__ = ['_las_enabled', '_las_gate', '_las_pfx_observe', '_las_pfx_w', '_las_pressure', '_las_probe', '_las_note_queue']

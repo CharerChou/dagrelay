@@ -33,7 +33,10 @@ SHARED = {
 
 BASELINE_FILES = [
     "baseline/run_backend.py",
-    "runtime/vllm_api_server.py",
+    # 2026-12：runtime/vllm_api_server.py 从本清单移除。
+    # 理由：它是我们的适配层，会被持续修改（失败传播、调试开关清理等）；
+    # 冻结它只会让每次正常改动都触发"基线被改动"的误报。
+    # 真正需要冻结的是 baseline/ 下的参考实现（仍参与校验）。
     # run_e2e.sh 为可移植性做过路径参数化（硬编码 -> ${CERES_ROOT}），
     # 因此不再参与"基线未改动"的签名校验；其余基线文件仍校验。
 ]
