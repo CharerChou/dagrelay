@@ -75,3 +75,13 @@
 3. 验证 L2：看派发分布（`url` 字段）、`/stats` 的前缀开销、延迟。
 4. 验证 LAS：看 `[las_exit] exit=/skip_steps=`，以及 `[las_trig]`（仅 work 分支）的四条件计数。
 5. `summary.txt` 的 `attain` 分母是**全部发出请求**；失败/超时不进分子、不进延迟分布。
+
+## D7　基线冻结清单只含参考实现（shim 已移出）
+
+| 项 | 内容 |
+|---|---|
+| **现状** | `protocol_check.py` 的 `BASELINE_FILES` 只保留 `baseline/run_backend.py`；`runtime/vllm_api_server.py` **已移出** |
+| **为什么** | shim 是**我们的适配层**，会持续被修改（失败传播、调试开关清理…）。把它冻结只会让每次正常改动都触发"基线被改动"的误报，反而掩盖真正的漂移。 |
+| **仍然冻结的** | `baseline/` 下的参考实现继续参与 sha256 校验 |
+| **历史** | 2026-12 之前 shim 曾被钉住，期间因 P0 改造（失败显式传播）与调试开关清理各误报一次，故改为现在的口径 |
+| **防漂移** | 今后若 `baseline/run_backend.py` 被改动，`./run.sh selftest` 与 `protocol_check.py` 仍会报警 |

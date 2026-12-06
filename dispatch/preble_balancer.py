@@ -61,9 +61,6 @@ STATS = {"n": 0, "hits_fed": 0, "err_select": 0, "err_finish": 0, "err_forward":
 # FAIL_PROP（①）：逐引擎的成功/失败/超时，用于分辨"哪台坏了"
 ENG_STATS = [{"ok": 0, "fail": 0, "timeout": 0, "conn": 0} for _ in range(N)]
 STATS.setdefault("t_hitrates", [])
-_HITLOG = None
-if os.environ.get("PREBLE_HITLOG", "0") == "1":
-    _HITLOG = open(os.environ.get("PREBLE_HITLOG_PATH", "/tmp/preble_hitlog.jsonl"), "a", buffering=1)
 STATS.setdefault("t_select", [])
 TOKENIZER = preble_boot.get_tokenizer()
 
@@ -289,16 +286,6 @@ def generate(req: dict):
             runtime_id_with_highest_hit_rate=highest,
             hit_rates=hit_rates)
         STATS["t_select"].append((time.perf_counter() - _t_sel0) * 1000.0)
-        if _HITLOG is not None:
-            try:
-                _HITLOG.write(json.dumps({
-                    "rid": rid, "plen": len(prompt),
-                    "rates": [round(float(v), 4) for v in hit_rates],
-                    "lcps": (lambda t: t)(_lcp_tokens_per_engine(input_ids)[0]),
-                    "highest": highest, "chosen": int(idx),
-                }) + "\n")
-            except Exception:
-                pass
         if highest is not None:
             STATS["hits_fed"] += 1
     except Exception as e:

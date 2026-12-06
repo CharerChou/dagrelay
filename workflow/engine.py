@@ -585,10 +585,6 @@ def main():
                     _LAS_TRIG["same_dep"] += 1
                 if _dup_ev:
                     _LAS_TRIG["dup_ev"] += 1
-                if (not _dup_ev and os.environ.get("CERES_LAS_TRIG_DEBUG", "0") == "1"
-                        and _LAS_TRIG["see2"] <= 6):
-                    print("[las_trig_dbg] ready=%s rks=%s sufs=%s"
-                          % (list(ready), _rks, [t[-24:] for t in _sufs]), flush=True)
                 if _all_solve and _same_dep and _dup_ev:
                     _LAS_TRIG["branch"] += 1
                     _pt0 = time.time()
