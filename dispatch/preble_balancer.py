@@ -495,6 +495,8 @@ def generate(req: dict):
         "completion_tokens": out.get("completion_tokens"),
         "preble_runtime": idx, "preble_policy": POLICY_NAME,
         "preble_hit_rates": [round(v, 3) for v in hit_rates],
+        # LAS_QUEUE：本请求派发瞬间的最大在飞数（真实排队信号）
+        "inflight_max": max(INFLIGHT) if INFLIGHT else 0,
         "preble_highest": highest,
     })
 
