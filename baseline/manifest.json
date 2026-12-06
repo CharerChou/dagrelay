@@ -1,7 +1,7 @@
 {
   "files": {
     "baseline/run_backend.py": "f71212fa3e4f35184ac9caeddde3eec98d8e17a72ee6ef9fdf52488c1461d2a2",
-    "runtime/vllm_api_server.py": "b66e0a777b0d669345b9b1d59bbb9f094eaa8fd76f4fafb3768e6d9117c6c4c7"
+    "runtime/vllm_api_server.py": "70fb5538c60cabdc1eda3a73469460c456e6534312e0e583a3efa8ccc7808d44"
   },
   "shared": {
     "CERES_QUANT": "fp8",
@@ -10,5 +10,6 @@
     "MAX_MODEL_LEN": "8192",
     "GPU_UTIL": "0.85",
     "MAX_SEQS": "8"
-  }
+  },
+  "note": "2026-12：runtime/vllm_api_server.py 因失败传播改造被有意修改，此处更新其 hash；baseline/run_backend.py 未变。"
 }

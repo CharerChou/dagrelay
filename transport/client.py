@@ -130,8 +130,9 @@ def ask_direct(balancer_url: str, prompt: str, max_tokens: int, sig: str,
         out = _post(balancer_url.rstrip("/") + "/generate", body)
     dt = time.time() - t0
     # C2：观测 L2 前缀命中率（只有 Preble 派发器的响应带这个字段）
-    from decide.gate import _las_pfx_observe
+    from decide.gate import _las_pfx_observe, _las_note_queue
     _las_pfx_observe(out)
+    _las_note_queue(out.get("inflight_max"))
     return (out.get("text") or [""])[0], dt, {
         "url": out.get("url", ""),
         "preble_hit_rates": out.get("preble_hit_rates"),
