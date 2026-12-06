@@ -1,6 +1,0 @@
-arm,mean_s,vs_none_pct,p90_s,calls,ctok,wf_hits,run
-none,2.0479,0.0,2.8473,192,21572,0,FinE44_wf0_least_r1_2101
-L1only,1.3454,-34.3,2.6678,124,13587,67,FinE44_wf1_least_r1_2102
-L2only,1.938,-5.37,2.6715,191,21491,0,FinE44_wf0_custom_r1_2101
-both,1.1629,-43.22,2.5138,124,13444,67,FinE44_wf1_custom_r1_2102
-_additive_pred,1.2732,-37.83,,,,,

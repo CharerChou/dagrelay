@@ -1,15 +1,13 @@
 #!/usr/bin/env bash
 # ============================================================================
-#  ceres_portable / run.sh —— 唯一入口
+#  DAGRelay / run.sh —— 唯一入口
 #
 #  ./run.sh check       环境自检（不占 GPU）
 #  ./run.sh engines     起 N 个引擎（顺序启动，每个等 serving <port>）
 #  ./run.sh stop        停引擎与派发器
-#  ./run.sh selftest    代码自检（61 项）
-#  ./run.sh protocol    协议检查
 #  ./run.sh smoke       端到端冒烟（10 请求，复用已在跑的引擎）
-#  ./run.sh e30|e31|... 跑 run_all_final.sh 里的某个 phase
-#  ./run.sh phases      列出全部 phase
+#  ./run.sh phases      列出 run_all_final.sh 里的全部 phase
+#  ./run.sh e30|e31|... 跑某个 phase
 # ============================================================================
 set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -49,9 +47,6 @@ cmd_check () {
 cmd_engines () { bash "$HERE/scripts/start_engines.sh"; }
 cmd_stop ()    { bash "$HERE/scripts/stop.sh"; }
 
-cmd_selftest () { bash ./selftest.sh; }
-cmd_protocol () { "$CERES_PY" protocol_check.py; }
-
 cmd_smoke () {
   echo "==== 端到端冒烟（10 请求，复用已在跑的引擎）===="
   local T=/tmp/ceres_smoke_trace.csv
@@ -73,13 +68,11 @@ cmd_phases () {
 PHASE="${1:-}"
 case "$PHASE" in
   ""|help|-h|--help)
-    sed -n '2,16p' "$0" | sed 's/^#  \{0,2\}//'
+    sed -n '2,12p' "$0" | sed 's/^#  \{0,2\}//'
     ;;
   check)     cmd_check ;;
   engines)   cmd_engines ;;
   stop)      cmd_stop ;;
-  selftest)  cmd_selftest ;;
-  protocol)  cmd_protocol ;;
   smoke)     cmd_smoke ;;
   phases)    cmd_phases ;;
   *)
